@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wood-body" x1="7" y1="32" x2="57" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#965b36"/>
+      <stop offset="55%" stop-color="#6e3f21"/>
+      <stop offset="100%" stop-color="#482510"/>
+    </linearGradient>
+    <linearGradient id="wood-lid" x1="7" y1="20" x2="57" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b8774b"/>
+      <stop offset="100%" stop-color="#7a4625"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="27" y1="38" x2="37" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fce39a"/>
+      <stop offset="100%" stop-color="#b57f2d"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="32" y1="34" x2="32" y2="2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffefc2" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#f2aa3c" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#c9562b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#c9562b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="core-glow" cx="32" cy="33" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+      <stop offset="48%" stop-color="#f2a838" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#c45635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .lid {
+      transform-origin: 32px 32px;
+      animation: coffret-lid 4.8s ease-in-out -2.2s infinite;
+    }
+    .glow {
+      transform-origin: 32px 34px;
+      animation: coffret-glow 4.8s ease-in-out -2.2s infinite;
+    }
+    .spark-1 { animation: spark-rise 4.8s ease-out -2.2s infinite; }
+    .spark-2 { animation: spark-rise 4.8s ease-out -1.95s infinite; }
+    .spark-3 { animation: spark-rise 4.8s ease-out -1.7s infinite; }
+    .keyhole-glow { animation: lock-pulse 4.8s ease-in-out -2.2s infinite; }
+
+    @keyframes coffret-lid {
+      0%, 16%, 86%, 100% { transform: translateY(0px) scaleX(1) scaleY(1); }
+      32%, 62% { transform: translateY(-10.5px) scaleX(0.92) scaleY(0.76); }
+    }
+    @keyframes coffret-glow {
+      0%, 18%, 82%, 100% { opacity: 0; transform: scaleY(0.2); }
+      36%, 60% { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes spark-rise {
+      0%, 22%, 78%, 100% { opacity: 0; transform: translateY(7px) scale(0.45); }
+      46% { opacity: 1; transform: translateY(-2px) scale(1); }
+      70% { opacity: 0; transform: translateY(-11px) scale(0.7); }
+    }
+    @keyframes lock-pulse {
+      0%, 18%, 82%, 100% { opacity: 0.25; }
+      38%, 60% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lid { animation: none; transform: translateY(-10.5px) scaleX(0.92) scaleY(0.76); }
+      .glow { animation: none; opacity: 1; transform: scaleY(1); }
+      .spark-1, .spark-2, .spark-3 { animation: none; opacity: 0.95; }
+      .keyhole-glow { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <!-- Halo d'ambiance transparent -->
+  <ellipse class="glow" cx="32" cy="23" rx="26" ry="17" fill="url(#core-glow)" fill-opacity="0.5"/>
+
+  <!-- Couvercle du coffret (s'ouvre en boucle) -->
+  <g class="lid">
+    <path d="M7 24.5C7 22.6 8.6 21 10.5 21H53.5C55.4 21 57 22.6 57 24.5V32.5H7V24.5Z" fill="url(#wood-lid)" stroke="#3d200e" stroke-width="1.3"/>
+    <path d="M10.5 23.2H53.5" stroke="#e4b184" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="7.5" y="30.6" width="49" height="1.9" fill="#e0ad52" fill-opacity="0.9"/>
+  </g>
+
+  <!-- Flot lumineux doré/cuivre qui jaillit du coffret -->
+  <g class="glow">
+    <path d="M11 33.5L3 2H61L53 33.5Z" fill="url(#beam)"/>
+    <ellipse cx="32" cy="33" rx="21" ry="7.5" fill="url(#core-glow)"/>
+  </g>
+
+  <!-- Étincelles lumineuses (avec liseré ambre pour rester nettes sur fond clair) -->
+  <path class="spark-1" d="M32 5.5L33.9 10.1L38.5 12L33.9 13.9L32 18.5L30.1 13.9L25.5 12L30.1 10.1Z" fill="#fff7d1" stroke="#c9562b" stroke-width="0.9" stroke-linejoin="round"/>
+  <circle class="spark-2" cx="18.5" cy="18.5" r="2.4" fill="#f7c65e" stroke="#b84d27" stroke-width="0.7"/>
+  <circle class="spark-3" cx="46" cy="16.5" r="2.1" fill="#f2a83b" stroke="#b84d27" stroke-width="0.7"/>
+
+  <!-- Corps du coffret en noyer -->
+  <rect x="7" y="33" width="50" height="25" rx="4" fill="url(#wood-body)" stroke="#3d200e" stroke-width="1.3"/>
+  <!-- Reflet lumineux sur le rebord supérieur -->
+  <rect class="glow" x="8.5" y="32.4" width="47" height="2.6" rx="1.2" fill="#fff2be"/>
+  <!-- Assemblages queues d'aronde -->
+  <rect x="7.6" y="37.5" width="3.8" height="3.8" fill="#3f200e" fill-opacity="0.65"/>
+  <rect x="7.6" y="45.5" width="3.8" height="3.8" fill="#3f200e" fill-opacity="0.65"/>
+  <rect x="52.6" y="37.5" width="3.8" height="3.8" fill="#3f200e" fill-opacity="0.65"/>
+  <rect x="52.6" y="45.5" width="3.8" height="3.8" fill="#3f200e" fill-opacity="0.65"/>
+
+  <!-- Serrure en laiton doré -->
+  <rect x="26.5" y="38.5" width="11" height="12.5" rx="3.5" fill="url(#brass)" stroke="#4f2f0d" stroke-width="1.1"/>
+  <circle cx="32" cy="43.2" r="2" fill="#1e140c"/>
+  <path d="M30.8 44.4H33.2L34 48.8H30L30.8 44.4Z" fill="#1e140c"/>
+  <circle class="keyhole-glow" cx="32" cy="43.2" r="1.3" fill="#ffeba6"/>
+</svg>

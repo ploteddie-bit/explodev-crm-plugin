@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "explodev-crm",
+  "displayName": "ExploDev CRM",
+  "version": "0.94.0",
+  "description": "CRM de prospection B2B souverain en Europe (112 outils MCP OAuth 2.1, isolation FORCE RLS) : sourcing Data.gouv/BODACC/OSM, enrichissement 4 sources, campagnes S1–S4, délivrabilité, pipeline, multicanal et espaces Agence.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "ExploDev",
+    "url": "https://crm.explodev.dev"
+  },
+  "homepage": "https://crm.explodev.dev",
+  "repository": "https://github.com/ploteddie-bit/explodev-crm-plugin",
+  "suggestedPrompts": [
+    "Lance /docteur-campagne sur ma campagne active et prépare le Pack Test 4 semaines",
+    "Lance /sourcer-prospects : trouve des entreprises multi-secteurs sur Data.gouv, enrichis leurs contacts (ADEME RGE / Maps / Site Web) et génère la file WhatsApp",
+    "Fais mon /digest-hebdo ExploDev CRM avec le bilan A/B et les 3 actions prioritaires"
+  ]
+}

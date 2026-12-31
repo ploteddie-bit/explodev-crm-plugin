@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://explodev.dev/schemas/master-cv.schema.json",
+  "title": "ExploDev Master CV",
+  "description": "Source de vérité structurée et vérifiable du candidat pour le skill flow-candidature-ciblee. Toute adaptation de CV/lettre doit être auditée contre ce document via crm_auditer_sortie_ia (zéro hallucination).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "identite",
+    "postes_cibles",
+    "accroche_base",
+    "experiences",
+    "formations",
+    "competences",
+    "regles_verite"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "identite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nom_complet", "email", "ville", "pays"],
+      "properties": {
+        "nom_complet": { "type": "string", "minLength": 2 },
+        "email": { "type": "string", "format": "email" },
+        "telephone": { "type": "string" },
+        "ville": { "type": "string", "minLength": 2 },
+        "code_postal": { "type": "string" },
+        "pays": { "type": "string", "enum": ["FR", "ES", "CH", "BE", "LU", "EU"] },
+        "mobilite": { "type": "string" },
+        "permis": { "type": "array", "items": { "type": "string" } },
+        "liens": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "linkedin": { "type": "string", "format": "uri" },
+            "portfolio": { "type": "string", "format": "uri" },
+            "github": { "type": "string", "format": "uri" },
+            "autre": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "postes_cibles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["intitule", "codes_naf_cibles"],
+        "properties": {
+          "intitule": { "type": "string", "minLength": 2 },
+          "mots_cles": { "type": "array", "items": { "type": "string" } },
+          "codes_naf_cibles": { "type": "array", "items": { "type": "string" } },
+          "zones_geo": { "type": "array", "items": { "type": "string" } },
+          "type_contrat": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["CDI", "CDD", "Freelance", "Alternance", "Stage", "Interim"] }
+          }
+        }
+      }
+    },
+    "accroche_base": {
+      "type": "string",
+      "minLength": 20,
+      "description": "Résumé factuel de positionnement réadaptable par offre sans inventer de chiffre ni d'expérience."
+    },
+    "experiences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "poste", "entreprise", "debut", "realisations_verifiees"],
+        "properties": {
+          "id": { "type": "string" },
+          "poste": { "type": "string", "minLength": 2 },
+          "entreprise": { "type": "string", "minLength": 2 },
+          "secteur": { "type": "string" },
+          "ville": { "type": "string" },
+          "debut": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2})?$" },
+          "fin": { "type": ["string", "null"], "pattern": "^([0-9]{4}(-[0-9]{2})?|en_cours)$" },
+          "contexte": { "type": "string" },
+          "realisations_verifiees": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["fait", "source_preuve"],
+              "properties": {
+                "fait": { "type": "string", "minLength": 5 },
+                "metrique_exacte": { "type": "string" },
+                "source_preuve": { "type": "string", "description": "Origine vérifiable (bulletin, contrat, livrable public, recommandation)." }
+              }
+            }
+          },
+          "outils_utilises": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "formations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["intitule", "etablissement", "annee"],
+        "properties": {
+          "intitule": { "type": "string" },
+          "etablissement": { "type": "string" },
+          "annee": { "type": "string" },
+          "niveau": { "type": "string" },
+          "certifications": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "competences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["techniques", "metier", "langues"],
+      "properties": {
+        "techniques": { "type": "array", "items": { "type": "string" } },
+        "metier": { "type": "array", "items": { "type": "string" } },
+        "transversales": { "type": "array", "items": { "type": "string" } },
+        "langues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["langue", "niveau"],
+            "properties": {
+              "langue": { "type": "string" },
+              "niveau": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "regles_verite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interdiction_hallucination", "validation_humaine_obligatoire"],
+      "properties": {
+        "interdiction_hallucination": { "type": "boolean", "const": true },
+        "validation_humaine_obligatoire": { "type": "boolean", "const": true },
+        "faits_exclus": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Compétences, diplômes ou affirmations que l'IA n'a jamais le droit d'attribuer au candidat."
+        }
+      }
+    }
+  }
+}
