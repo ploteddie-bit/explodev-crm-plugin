@@ -1,0 +1,14 @@
+{
+  "name": "explodev-crm",
+  "version": "0.94.0",
+  "description": "European sovereign B2B prospecting CRM (112 MCP tools, OAuth 2.1, FORCE RLS): Data.gouv/BODACC/OSM sourcing, 4-source contact enrichment, S1-S4 sequences, deliverability diagnostics, pipeline, multichannel, and Agency workspaces.",
+  "author": "DELTOPIDE S.L. (ExploDev)",
+  "homepage": "https://explodev.dev",
+  "repository": "https://github.com/ploteddie-bit/explodev-crm-plugin",
+  "mcpServers": {
+    "crm": {
+      "transport": "streamable-http",
+      "url": "https://crm.explodev.dev/mcp"
+    }
+  }
+}
